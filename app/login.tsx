@@ -55,14 +55,14 @@ import {
 
 WebBrowser.maybeCompleteAuthSession();
 
-if (Platform.OS === "android" || Platform.OS === "ios") {
+if (Platform.OS === "ios") {
+    GoogleSignin.configure({
+        iosClientId: GOOGLE_IOS_CLIENT_ID,
+        offlineAccess: false,
+    });
+} else if (Platform.OS === "android") {
     GoogleSignin.configure({
         webClientId: GOOGLE_CLIENT_ID,
-
-        ...(Platform.OS === "ios"
-            ? { iosClientId: GOOGLE_IOS_CLIENT_ID }
-            : {}),
-
         offlineAccess: false,
     });
 }
