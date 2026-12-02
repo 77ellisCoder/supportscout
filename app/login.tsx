@@ -41,19 +41,29 @@ import {
     GoogleSignin,
 } from "@react-native-google-signin/google-signin";
 
+import * as AppleAuthentication
+    from "expo-apple-authentication";
+
+import {
+    getAppleAuthChallenge,
+} from "../services/auth/AuthService";
+
 import {
     GOOGLE_CLIENT_ID,
+    GOOGLE_IOS_CLIENT_ID,
 } from "../config/environment";
 
 WebBrowser.maybeCompleteAuthSession();
 
-if (Platform.OS === "android") {
+if (Platform.OS === "android" || Platform.OS === "ios") {
     GoogleSignin.configure({
-        webClientId:
-            GOOGLE_CLIENT_ID,
+        webClientId: GOOGLE_CLIENT_ID,
 
-        offlineAccess:
-            false,
+        ...(Platform.OS === "ios"
+            ? { iosClientId: GOOGLE_IOS_CLIENT_ID }
+            : {}),
+
+        offlineAccess: false,
     });
 }
 
@@ -73,6 +83,7 @@ export default function LoginScreen() {
     const {
         login,
         googleLogin,
+        appleLogin,
     } = useAuth();
 
     const [
@@ -100,6 +111,24 @@ export default function LoginScreen() {
         useState<
             string | null
         >(null);
+
+    const [isAppleAvailable, setIsAppleAvailable] =
+        useState(false);
+
+    useEffect(() => {
+        if (Platform.OS !== "ios") return;
+
+        let active = true;
+        AppleAuthentication.isAvailableAsync()
+            .then((available) => {
+                if (active) setIsAppleAvailable(available);
+            })
+            .catch(() => {
+                if (active) setIsAppleAvailable(false);
+            });
+
+        return () => { active = false; };
+    }, []);
 
     const redirectUri =
         AuthSession.makeRedirectUri({
@@ -248,15 +277,17 @@ export default function LoginScreen() {
                 true
             );
 
-            await GoogleSignin
-                .hasPlayServices({
-                    showPlayServicesUpdateDialog:
-                        true,
+            if (Platform.OS === "android") {
+                await GoogleSignin.hasPlayServices({
+                    showPlayServicesUpdateDialog: true,
                 });
+            }
 
-            const result =
-                await GoogleSignin
-                    .signIn();
+            const result = await GoogleSignin.signIn();
+
+            if (result.type === "cancelled") {
+                return;
+            }
 
             const idToken =
                 result.data
@@ -308,6 +339,63 @@ export default function LoginScreen() {
             setIsSubmitting(
                 false
             );
+        }
+    }
+
+    async function handleAppleLogin() {
+        if (!isAppleAvailable || isSubmitting) return;
+
+        setError(null);
+        setIsSubmitting(true);
+
+        try {
+            const challenge = await getAppleAuthChallenge();
+
+            const credential = await AppleAuthentication.signInAsync({
+                requestedScopes: [
+                    AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+                    AppleAuthentication.AppleAuthenticationScope.EMAIL,
+                ],
+                nonce: challenge.nonce,
+            });
+
+            if (!credential.identityToken) {
+                throw new Error("Apple did not return an identity token.");
+            }
+
+            const displayName = [
+                credential.fullName?.givenName,
+                credential.fullName?.familyName,
+            ].filter(Boolean).join(" ").trim() || null;
+
+            await appleLogin(
+                credential.identityToken,
+                challenge.challengeId,
+                displayName
+            );
+
+            console.log("APPLE: authentication complete");
+            await bootstrapSync();
+            console.log("APPLE: bootstrap complete");
+
+            router.replace("/");
+        } catch (error) {
+            if (
+                typeof error === "object" &&
+                error !== null &&
+                "code" in error &&
+                error.code === "ERR_REQUEST_CANCELED"
+            ) {
+                return;
+            }
+
+            setError(
+                error instanceof Error
+                    ? error.message
+                    : "Apple login failed"
+            );
+        } finally {
+            setIsSubmitting(false);
         }
     }
 
@@ -587,7 +675,7 @@ export default function LoginScreen() {
                         variant="secondary"
                         disabled={
                             (
-                                Platform.OS !== "android" &&
+                                Platform.OS === "web" &&
                                 !googleRequest
                             ) ||
                             isSubmitting
@@ -597,8 +685,8 @@ export default function LoginScreen() {
                         }
                         onPress={() => {
                             if (
-                                Platform.OS ===
-                                "android"
+                                Platform.OS === "android" ||
+                                Platform.OS === "ios"
                             ) {
                                 void handleNativeGoogleLogin();
 
@@ -609,6 +697,30 @@ export default function LoginScreen() {
                         }}
                         fullWidth
                     />
+
+                    {isAppleAvailable && (
+                        <View
+                            pointerEvents={isSubmitting ? "none" : "auto"}
+                            style={{
+                                marginTop: 12,
+                                opacity: isSubmitting ? 0.5 : 1,
+                            }}
+                        >
+                            <AppleAuthentication.AppleAuthenticationButton
+                                buttonType={
+                                    AppleAuthentication.AppleAuthenticationButtonType.CONTINUE
+                                }
+                                buttonStyle={
+                                    AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
+                                }
+                                cornerRadius={8}
+                                style={{ width: "100%", height: 48 }}
+                                onPress={() => {
+                                    void handleAppleLogin();
+                                }}
+                            />
+                        </View>
+                    )}
                 </View>
             </View>
         </View>

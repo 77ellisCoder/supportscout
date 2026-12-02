@@ -3,17 +3,20 @@
     "name": "SupportScout",
     "slug": "supportscout",
     "scheme": "supportscout",
-    "version": "1.0.0",
+    "version": "1.0.5",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "au.supportscout.app",
-      "usesAppleSignIn": true,
-      "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
-      }
-    },
+    "supportsTablet": true,
+    "bundleIdentifier": "au.supportscout.app",
+    "usesAppleSignIn": true,
+    "infoPlist": {
+      "ITSAppUsesNonExemptEncryption": false,
+      "NSPhotoLibraryUsageDescription": "SupportScout uses your photo library to upload band photos and artwork.",
+      "NSCameraUsageDescription": "SupportScout uses your camera to capture photos for band profiles.",
+      "NSMicrophoneUsageDescription": "SupportScout uses your microphone to record rehearsal audio."
+    }
+  },
     "icon": "./assets/branding/app-icon.png",
     "android": {
       "adaptiveIcon": {
@@ -49,7 +52,13 @@
       "expo-asset",
       "expo-font",
       "expo-web-browser",
-      "@react-native-google-signin/google-signin"
+      "expo-apple-authentication",
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.610770268343-sapvdbv3c7pn22u70dp13bcfvrs2cgj1"
+        }
+      ]
     ],
     "extra": {
       "router": {

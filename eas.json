@@ -3,7 +3,7 @@
     "version": ">= 21.7.0",
     "appVersionSource": "remote"
   },
-    "build": {
+  "build": {
     "development": {
       "developmentClient": true,
       "distribution": "internal"
@@ -16,10 +16,17 @@
       }
     },
     "production": {
+      "developmentClient": false,
+      "distribution": "store",
+      "environment": "production",
       "autoIncrement": true
     }
   },
   "submit": {
-    "production": {}
+    "production": {
+      "ios": {
+        "ascAppId": "6838521455"
+      }
+    }
   }
 }

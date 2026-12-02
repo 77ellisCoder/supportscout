@@ -12,6 +12,11 @@ import { prContactsRouter } from "./routes/prContacts";
 import { prCampaignsRouter } from "./routes/prCampaigns";
 import { venuesRouter } from "./routes/venues"
 import { initCalendarRouter } from "./routes/calendar";
+
+import {
+    cleanupAppleAuthChallenges
+} from "./services/auth/AppleChallengeService";
+
 import { pool } from "./database/postgres";
 
 import {
@@ -31,6 +36,14 @@ import {
 } from "./routes/userBands";
 
 const app = express();
+
+const trustProxyHops = Number(
+    process.env.TRUST_PROXY_HOPS ?? 0
+);
+
+if (Number.isInteger(trustProxyHops) && trustProxyHops > 0) {
+    app.set("trust proxy", trustProxyHops);
+}
 
 const PORT = Number(
     process.env.API_PORT ?? 3001
@@ -63,8 +76,32 @@ app.use(
     initSyncRouter(pool)
 );
 
+const APPLE_CHALLENGE_CLEANUP_INTERVAL = 15 * 60 * 1000;
+
+async function runAppleChallengeCleanup(): Promise<void> {
+    try {
+        await cleanupAppleAuthChallenges();
+    } catch (error) {
+        console.error(
+            "Apple challenge cleanup failed:",
+            error
+        );
+    }
+}
+
 app.listen(PORT, () => {
     console.log(
         `SupportScout API running on port ${PORT}`
+    );
+
+    void runAppleChallengeCleanup();
+
+    setInterval(
+        () => void runAppleChallengeCleanup(),
+        APPLE_CHALLENGE_CLEANUP_INTERVAL
+    ).unref();
+
+    console.log(
+        "Apple challenge cleanup scheduled (15 minutes)"
     );
 });

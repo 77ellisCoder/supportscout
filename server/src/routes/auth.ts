@@ -6,6 +6,7 @@ import {
     getUserById,
     login,
     loginWithGoogle,
+    loginWithApple,
     register,
     setPassword,
 } from "../services/auth/AuthService";
@@ -14,6 +15,20 @@ import {
     AuthenticatedRequest,
     requireAuth,
 } from "../middleware/requireAuth";
+
+import {
+    createAppleAuthChallenge,
+    consumeAppleAuthChallenge,
+} from "../services/auth/AppleChallengeService";
+
+import {
+    errors as JoseErrors,
+} from "jose";
+
+import {
+    appleChallengeRateLimit,
+    appleLoginRateLimit
+} from "../middleware/authRateLimit";
 
 export const authRouter =
     Router();
@@ -139,6 +154,149 @@ authRouter.post(
                     error:
                         "Unable to log in with Google",
                 });
+        }
+    }
+);
+
+authRouter.post("/apple/challenge", appleChallengeRateLimit, async (_req, res) => {
+        try {
+            const challenge =
+                await createAppleAuthChallenge();
+
+            res.set(
+                "Cache-Control",
+                "no-store"
+            );
+
+            return res.json(challenge);
+
+        } catch (error) {
+            console.error(
+                "Unable to create Apple challenge:",
+                error
+            );
+
+            return res.status(500).json({
+                error:
+                    "Unable to initialise Apple Sign In",
+            });
+        }
+    }
+);
+
+authRouter.post("/apple", appleLoginRateLimit, async (req, res) => {
+        try {
+            const {
+                identityToken,
+                challengeId,
+                displayName,
+            } = req.body ?? {};
+
+            if (
+                typeof identityToken !== "string" ||
+                !identityToken.trim() ||
+                identityToken.length > 16384 ||
+                typeof challengeId !== "string" ||
+                !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+                    challengeId
+                ) ||
+                (
+                    displayName != null &&
+                    typeof displayName !== "string"
+                )
+            ) {
+                return res.status(400).json({
+                    error:
+                        "Invalid Apple authentication request",
+                });
+            }
+
+            const expectedNonce =
+                await consumeAppleAuthChallenge(
+                    challengeId
+                );
+
+            if (!expectedNonce) {
+                return res.status(401).json({
+                    error:
+                        "Apple authentication challenge expired or already used",
+                });
+            }
+
+            const result =
+                await loginWithApple(
+                    identityToken.trim(),
+                    expectedNonce,
+                    typeof displayName === "string"
+                        ? displayName.trim().slice(0, 200)
+                        : null
+                );
+
+            if (!result) {
+                return res.status(401).json({
+                    error:
+                        "Invalid Apple credentials",
+                });
+            }
+
+            res.set(
+                "Cache-Control",
+                "no-store"
+            );
+
+            return res.json(result);
+
+        } catch (error) {
+            if (error instanceof Error) {
+                if (
+                    error.message ===
+                    "APPLE_ACCOUNT_LINK_REQUIRED"
+                ) {
+                    return res.status(409).json({
+                        error:
+                            "An account already exists. Please sign in using your existing login method.",
+                    });
+                }
+
+                if (
+                    error.message ===
+                    "APPLE_EMAIL_REQUIRED"
+                ) {
+                    return res.status(400).json({
+                        error:
+                            "A verified Apple email address is required to create an account.",
+                    });
+                }
+
+                if (
+                    error.message ===
+                    "Invalid Apple authentication nonce" ||
+                    error.message ===
+                    "Invalid Apple user identity" ||
+                    error instanceof JoseErrors.JWTExpired ||
+                    error instanceof JoseErrors.JWTClaimValidationFailed ||
+                    error instanceof JoseErrors.JWTInvalid ||
+                    error instanceof JoseErrors.JWSInvalid ||
+                    error instanceof JoseErrors.JWSSignatureVerificationFailed ||
+                    error instanceof JoseErrors.JOSEAlgNotAllowed ||
+                    error instanceof JoseErrors.JWKSNoMatchingKey
+                ) {
+                    return res.status(401).json({
+                        error:
+                            "Invalid Apple credentials",
+                    });
+                }
+            }
+
+            console.error(
+                "Apple authentication failed:",
+                error
+            );
+
+            return res.status(500).json({
+                error:
+                    "Unable to log in with Apple",
+            });
         }
     }
 );

@@ -218,3 +218,80 @@ export async function setPassword(
         );
     }
 }
+
+export type AppleAuthChallenge = {
+    challengeId: string;
+    nonce: string;
+};
+
+export async function getAppleAuthChallenge():
+    Promise<AppleAuthChallenge> {
+
+    const response =
+        await fetch(
+            `${API_URL}/auth/apple/challenge`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/json",
+                },
+            }
+        );
+
+    const body =
+        await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            getErrorMessage(
+                body,
+                "Unable to initialise Apple Sign In"
+            )
+        );
+    }
+
+    return body;
+}
+
+export async function appleLogin(
+    identityToken: string,
+    challengeId: string,
+    displayName: string | null
+): Promise<LoginResponse> {
+
+    const response =
+        await fetch(
+            `${API_URL}/auth/apple`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/json",
+                },
+
+                body:
+                    JSON.stringify({
+                        identityToken,
+                        challengeId,
+                        displayName,
+                    }),
+            }
+        );
+
+    const body =
+        await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            getErrorMessage(
+                body,
+                "Unable to log in with Apple"
+            )
+        );
+    }
+
+    return body;
+}

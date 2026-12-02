@@ -12,6 +12,7 @@ import {
     getCurrentUser,
     login as loginRequest,
     googleLogin as googleLoginRequest,
+    appleLogin as appleLoginRequest,
     register as registerRequest,
 } from "../services/auth/AuthService";
 
@@ -42,6 +43,12 @@ type AuthContextValue = {
 
     googleLogin: (
         idToken: string
+    ) => Promise<void>;
+
+    appleLogin: (
+        identityToken: string,
+        challengeId: string,
+        displayName: string | null
     ) => Promise<void>;
 
     login: (
@@ -222,6 +229,36 @@ export function AuthProvider({
             []
         );
 
+    const appleLogin =
+        useCallback(
+            async (
+                identityToken: string,
+                challengeId: string,
+                displayName: string | null
+            ) => {
+                const result =
+                    await appleLoginRequest(
+                        identityToken,
+                        challengeId,
+                        displayName
+                    );
+
+                await AuthStorage
+                    .setToken(
+                        result.token
+                    );
+
+                setToken(
+                    result.token
+                );
+
+                setUser(
+                    result.user
+                );
+            },
+            []
+        );
+
     const logout =
         useCallback(
             async () => {
@@ -229,8 +266,8 @@ export function AuthProvider({
                  * Sign out of the native Google session.
                  */
                 if (
-                    Platform.OS ===
-                    "android"
+                    Platform.OS === "android" ||
+                    Platform.OS === "ios"
                 ) {
                     try {
                         await GoogleSignin
@@ -286,38 +323,41 @@ export function AuthProvider({
         );
 
     const value =
-        useMemo(
-            () => ({
-                user,
+    useMemo(
+        () => ({
+            user,
 
-                token,
+            token,
 
-                isLoading,
+            isLoading,
 
-                isAuthenticated:
-                    Boolean(
-                        user &&
-                        token
-                    ),
+            isAuthenticated:
+                Boolean(
+                    user &&
+                    token
+                ),
 
-                login,
+            login,
 
-                googleLogin,
+            googleLogin,
 
-                register,
+            appleLogin,
 
-                logout,
-            }),
-            [
-                user,
-                token,
-                isLoading,
-                login,
-                googleLogin,
-                register,
-                logout,
-            ]
-        );
+            register,
+
+            logout,
+        }),
+        [
+            user,
+            token,
+            isLoading,
+            login,
+            googleLogin,
+            appleLogin,
+            register,
+            logout,
+        ]
+    );
 
     return (
         <AuthContext.Provider
