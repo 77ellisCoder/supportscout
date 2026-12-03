@@ -82,7 +82,8 @@
     "web": "expo start --web",
     "api": "tsx server/src/index.ts",
     "import:support-bands": "node scripts/convert-support-bands.cjs",
-    "test": "tsx --test"
+    "test": "tsx --test",
+    "create:demo-user": "tsx scripts/create-demo-user.ts"
   },
   "private": true
 }
