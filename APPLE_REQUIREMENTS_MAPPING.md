@@ -278,8 +278,8 @@ APP STORE CONNECT - NOTES FOR APP REVIEW
 ## 🚀 TL;DR - DO THIS NOW
 
 ```bash
-# 1. Create demo account
-export DEMO_USER_PASSWORD='DemoPassword2024ABC'
+# 1. Create demo account using DEMO_USER_PASSWORD in the local .env file
+unset DEMO_USER_PASSWORD
 npm run create:demo-user
 
 # 2. Test on physical device

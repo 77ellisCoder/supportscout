@@ -40,6 +40,7 @@ yarn-error.*
 /ios
 /android
 .env
+expo-recovery-codes.txt
 
 # uploads
 server/uploads/

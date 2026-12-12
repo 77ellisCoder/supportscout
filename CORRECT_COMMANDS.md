@@ -3,8 +3,9 @@
 ## Demo Account Setup
 
 ```bash
-# 1. Set password environment variable (use SINGLE QUOTES)
-export DEMO_USER_PASSWORD='DemoPassword2024ABC'
+# 1. Set DEMO_USER_PASSWORD in the local, ignored .env file.
+# Unset any shell override so the script reads .env.
+unset DEMO_USER_PASSWORD
 
 # 2. Create or reset demo account
 npm run create:demo-user
@@ -40,18 +41,17 @@ npm start
 ## Demo Account Credentials
 
 **Email:** `demo_user@supportscout.au`  
-**Password:** `DemoPassword2024ABC`
+**Password:** See `DEMO_USER_PASSWORD` in the local `.env` file.
 
 ## Quick Test Flow
 
 ```bash
 # Terminal 1: Start the app
-export DEMO_USER_PASSWORD='DemoPassword2024ABC'
 npm start
 
 # iPhone: Scan QR code from terminal with camera app
 # When app loads, tap "Sign In"
-# Enter: demo_user@supportscout.au / DemoPassword2024ABC
+# Enter the demo email and the password from the local .env file.
 # ✓ Verify band database loads
 # ✓ Verify no crashes
 ```
@@ -61,7 +61,7 @@ npm start
 ⚠️ **Password Handling:**
 - Use SINGLE QUOTES when exporting: `export DEMO_USER_PASSWORD='...'`
 - Do NOT use double quotes with `!` character (triggers bash history)
-- Password is NOT in git - only set via env var
+- Keep the current password in the ignored `.env` file, not tracked documentation.
 
 📱 **Physical Device Testing:**
 - Use `npm start` (NOT `npm run dev`)

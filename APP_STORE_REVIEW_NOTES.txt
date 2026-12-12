@@ -8,7 +8,7 @@ Please include the following information when submitting for review:
 DEMO ACCOUNT CREDENTIALS
 ------------------------
 Email: demo_user@supportscout.au
-Password: DemoPassword2024ABC
+Password: Copy DEMO_USER_PASSWORD from the local .env file into App Store Connect.
 
 The demo account includes pre-populated sample data:
 - 20+ Perth-based band profiles with genres and member info

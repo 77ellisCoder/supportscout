@@ -8,7 +8,7 @@
    User ID:        8
    Email:          demo_user@supportscout.au
    Display Name:   Demo User
-   Password:       DemoPassword2024ABC
+   Password:       See DEMO_USER_PASSWORD in the local .env file
    
    Status:         ✓ Active and ready for testing
 
@@ -27,7 +27,7 @@
 
    4. Enter credentials:
       Email:    demo_user@supportscout.au
-      Password: DemoPassword2024ABC
+      Password: See DEMO_USER_PASSWORD in the local .env file
 
    5. Verify:
       ✓ Band database loads (should see 20+ bands)
@@ -70,7 +70,7 @@
    6. Upload screen recording video
    7. Click: "Submit for Review"
 
-   Password to provide to Apple: DemoPassword2024ABC
+   Password to provide to Apple: DEMO_USER_PASSWORD in the local .env file
 
 
 ✨ NEXT STEPS
@@ -79,7 +79,7 @@
    [ ] 1. Test app on physical iOS device
         Command: npm start
         Then scan QR code with iPhone camera
-        Sign in: demo_user@supportscout.au / DemoPassword2024ABC
+        Sign in: demo_user@supportscout.au with the password from .env
 
    [ ] 2. Record 2-3 minute screen demonstration
         Reference: DEMO_ACCOUNT_SETUP.md (Section 5)
@@ -97,17 +97,17 @@
 ⚠️ PASSWORD SECURITY NOTES
 ═══════════════════════════════════════════════════════════════════════════════
 
-   Demo Account Password: DemoPassword2024ABC
+   Demo Account Password: See DEMO_USER_PASSWORD in the local .env file
 
    IMPORTANT:
    - Do NOT commit this password to git
    - Do NOT share in public repositories
    - Provide to Apple ONLY in App Store Connect
-   - Keep this file local only
+   - Keep the .env file local only
    - After app approval, you can reset the password if needed
 
    Environment Variable Usage:
-   export DEMO_USER_PASSWORD='DemoPassword2024ABC'
+   unset DEMO_USER_PASSWORD
    npm run create:demo-user
 
 
