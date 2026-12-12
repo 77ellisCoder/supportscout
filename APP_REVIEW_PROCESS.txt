@@ -1,0 +1,255 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                 SUPPORTSCOUT APP REVIEW PROCESS - VISUAL GUIDE             ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+STEP 1: CREATE & TEST DEMO ACCOUNT (TODAY)
+═══════════════════════════════════════════════════════════════════════════════
+
+   ┌─────────────────────────────────────────────────────────┐
+   │ $ export DEMO_USER_PASSWORD="YourSecurePassword123!"   │
+   │ $ npm run create-demo-user                              │
+   └─────────────────────────────────────────────────────────┘
+                            ↓
+   ┌──────────────────────────────────────────────────────────┐
+   │ Account Created:                                         │
+   │ ✓ Email: demo_user@supportscout.au                     │
+   │ ✓ Password: (from env var)                             │
+   │ ✓ Display Name: Demo User                              │
+   └──────────────────────────────────────────────────────────┘
+                            ↓
+   ┌──────────────────────────────────────────────────────────┐
+   │ TEST ON PHYSICAL DEVICE:                                 │
+   │ 1. $ npm start                                           │
+   │ 2. Scan QR code with iPhone camera or Expo app           │
+   │ 3. Launch app on iPhone/iPad                             │
+   │ 4. Sign In with demo credentials                         │
+   │ 5. Verify: Band database loads ✓                        │
+   │ 6. Verify: Can create gig ✓                             │
+   │ 7. Verify: Photos upload ✓                              │
+   │ 8. Verify: No crashes ✓                                 │
+   └──────────────────────────────────────────────────────────┘
+
+
+STEP 2: RECORD SCREEN DEMONSTRATION (1-2 HOURS)
+═══════════════════════════════════════════════════════════════════════════════
+
+   Timeline: 2-3 Minutes Total
+
+   0:00-0:05  ► App Launch
+              ├─ Show home screen
+              ├─ Tap SupportScout icon
+              └─ Splash screen appears
+
+   0:05-0:15  ► Login Flow
+              ├─ Demo user email field
+              ├─ Password entry
+              └─ Sign In button → Success
+
+   0:15-0:35  ► Band Database
+              ├─ Scroll through band list
+              ├─ Show at least 10 bands
+              └─ Explain compatibility scoring
+
+   0:35-1:00  ► Band Profile Deep Dive
+              ├─ Tap on a band
+              ├─ Show full profile:
+              │  ├─ Photos
+              │  ├─ Member info
+              │  ├─ Genres & links
+              │  └─ Compatibility score
+              └─ Back to list
+
+   1:00-1:30  ► Lineup Creation
+              ├─ Create new gig
+              ├─ Select venue
+              ├─ Add 4-5 bands
+              └─ Show final metrics:
+                 ├─ Expected draw
+                 ├─ Compatibility score
+                 └─ Genre diversity
+
+   1:30-1:50  ► Booking Management
+              ├─ Show contact info
+              ├─ Email communication history
+              └─ Follow-up reminders
+
+   1:50-2:00  ► Calendar & Completion
+              ├─ Show gig dates
+              └─ Demonstrate responsiveness
+
+
+STEP 3: PREPARE APP STORE CONNECT DOCUMENTATION (30 MINUTES)
+═══════════════════════════════════════════════════════════════════════════════
+
+   App Store Connect Workflow:
+
+   1. Go to Your App in App Store Connect
+   2. Navigate to "App Review Information"
+   3. Find "Notes for App Review" section
+   4. Clear any existing notes
+   5. COPY → Entire contents of APP_STORE_REVIEW_NOTES.txt
+   6. PASTE → Into "Notes for App Review" field
+   7. ADD → Your screen recording video
+   8. VERIFY → All fields are filled correctly
+
+
+STEP 4: SUBMIT FOR REVIEW (5 MINUTES)
+═══════════════════════════════════════════════════════════════════════════════
+
+   App Store Connect:
+
+   1. Select latest build (should be pre-approved)
+   2. Verify version: 1.0.5
+   3. Verify all metadata complete:
+      ✓ App name: SupportScout
+      ✓ Description: (complete)
+      ✓ Screenshots: (4-5 high quality)
+      ✓ Category: Productivity/Business
+      ✓ Privacy Policy: (linked)
+
+   4. Click "Submit for Review" button
+   5. Confirm dialog: "Yes, submit this build"
+   6. Status changes to "Waiting for Review"
+
+
+STEP 5: APPLE REVIEWS YOUR APP (24-48 HOURS)
+═══════════════════════════════════════════════════════════════════════════════
+
+   Apple Review Process:
+
+   Day 1-2:
+   ┌─────────────────────────────────────────┐
+   │ 1. Automated initial scan               │
+   │    - Binary checks                      │
+   │    - Basic compliance                   │
+   │                                         │
+   │ 2. Human reviewer assigned              │
+   │    - Downloads build                    │
+   │    - Reads your documentation           │
+   │    - Installs on physical device        │
+   │                                         │
+   │ 3. Reviewer tests demo account          │
+   │    - Signs in with provided credentials │
+   │    - Tests band browsing                │
+   │    - Creates test lineup                │
+   │    - Checks permissions                 │
+   │                                         │
+   │ 4. Reviewer verifies metadata           │
+   │    - Screenshots match app              │
+   │    - Description is accurate            │
+   │    - Privacy policy is complete         │
+   │                                         │
+   │ 5. Final decision                       │
+   │    - Approved ✓ or Rejected ✗           │
+   └─────────────────────────────────────────┘
+
+
+STEP 6: REVIEW COMPLETE
+═══════════════════════════════════════════════════════════════════════════════
+
+   APPROVED ✓                          REJECTED ✗
+   ┌──────────────────────────┐       ┌────────────────────────────┐
+   │ Status: Ready for Sale   │       │ Status: Rejected           │
+   │                          │       │                            │
+   │ App appears on App Store │       │ Email received with reason │
+   │ after 1-2 hours          │       │                            │
+   │                          │       │ Fix specific issue         │
+   │ Users can download       │       │ Resubmit with explanation  │
+   │                          │       │                            │
+   │ 🎉 Launch! 🎉            │       │ Usually approved 2nd time  │
+   └──────────────────────────┘       └────────────────────────────┘
+
+
+FILES CREATED FOR YOU
+═══════════════════════════════════════════════════════════════════════════════
+
+   📄 APP_REVIEW_QUICK_START.md
+      ├─ 5-minute overview
+      ├─ Quick action plan
+      └─ What Apple needs
+
+   📄 APP_REVIEW_SUBMISSION.md
+      ├─ Comprehensive documentation
+      ├─ All requirements detailed
+      └─ Testing recommendations
+
+   📄 APP_STORE_REVIEW_NOTES.txt
+      ├─ COPY THIS → Paste into App Store Connect
+      ├─ Already formatted
+      └─ Ready to go
+
+   📄 DEMO_ACCOUNT_SETUP.md
+      ├─ How to create demo account
+      ├─ Testing checklist
+      ├─ Screen recording guide
+      └─ Troubleshooting
+
+   📄 APP_REVIEW_CHECKLIST.md
+      ├─ Pre-submission verification
+      ├─ Technical requirements
+      ├─ Common rejection prevention
+      └─ Resubmission process
+
+   📄 APP_REVIEW_REJECTION_ANALYSIS.md
+      ├─ Why you were rejected
+      ├─ What rejection means
+      ├─ How to prevent next time
+      └─ Success factors
+
+
+QUICK REFERENCE
+═══════════════════════════════════════════════════════════════════════════════
+
+   DEMO CREDENTIALS:
+   Email:    demo_user@supportscout.au
+   Password: [Your secure password - set via DEMO_USER_PASSWORD env var]
+
+   KEY FEATURES TO SHOW:
+   ✓ Band database (20+ bands)
+   ✓ Compatibility scoring
+   ✓ Lineup builder
+   ✓ Booking management
+   ✓ Calendar integration
+
+   EXTERNAL SERVICES:
+   ✓ Apple Sign In
+   ✓ Google Sign In
+   ✓ PostgreSQL (backend storage)
+   ✓ Expo (mobile framework)
+
+   PERMISSIONS:
+   ✓ Camera - capture photos
+   ✓ Photo Library - upload artwork
+   ✓ Microphone - record audio notes
+
+   WHAT TO AVOID:
+   ✗ Don't use real passwords in git
+   ✗ Don't delete demo account
+   ✗ Don't modify app after submit
+   ✗ Don't panic if rejected (fixable!)
+
+
+COMMON QUESTIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+   Q: Can I test on simulator instead of device?
+   A: Possible, but Apple tests on devices. Use real device for best results.
+
+   Q: How often do I update App Store notes?
+   A: Only update if something changes. Otherwise leave as-is.
+
+   Q: What if demo account stops working?
+   A: Contact Apple support. Usually auto-extends during review period.
+
+   Q: Can I delete the demo account after approval?
+   A: Yes, but typically keep it for support/testing.
+
+   Q: What if rejected again?
+   A: Apple feedback will be specific. Fix that one issue, resubmit with note.
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            YOU'VE GOT THIS! 🎵
+                      Follow the docs, test on device, submit.
+                     Expected approval: 24-48 hours from submission
+═══════════════════════════════════════════════════════════════════════════════

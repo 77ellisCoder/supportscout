@@ -1,0 +1,159 @@
+APP STORE CONNECT - NOTES FOR APP REVIEW
+=========================================
+
+Please include the following information when submitting for review:
+
+---
+
+DEMO ACCOUNT CREDENTIALS
+------------------------
+Email: demo_user@supportscout.au
+Password: DemoPassword2024ABC
+
+The demo account includes pre-populated sample data:
+- 20+ Perth-based band profiles with genres and member info
+- 5 venue records with capacity and stage information  
+- 3 sample gigs demonstrating lineup construction
+- Email communication history showing the booking workflow
+- Compatibility scores and performance ratings
+
+LOGIN INSTRUCTIONS
+------------------
+1. Launch SupportScout
+2. Tap "Sign In" 
+3. Enter demo email and password above
+4. App will load dashboard with band database
+
+---
+
+APP PURPOSE & FUNCTIONALITY
+---------------------------
+SupportScout is a band and gig management tool for music promoters, venues, and bands in Perth, Western Australia.
+
+PROBLEM IT SOLVES:
+Replaces spreadsheets and notebooks by providing a centralized mobile platform for:
+- Researching and managing support bands for gigs/festivals
+- Ranking bands by musical compatibility and audience overlap
+- Tracking previous gigs and performance history
+- Managing booking contacts and communication
+- Building and analyzing complete lineups
+
+TARGET AUDIENCE:
+Small music businesses, independent promoters, venue managers, and bands who organize live events.
+
+---
+
+KEY FEATURES TO DEMONSTRATE
+----------------------------
+✓ Band Database: Browse Perth bands with profiles, genres, member info, contact details
+✓ Compatibility Scoring: Bands ranked by musical fit, audience overlap, professionalism
+✓ Gig History: Track previous performances and upcoming events
+✓ Lineup Builder: Select bands and view aggregated metrics (draw, compatibility, genre diversity)
+✓ Booking CRM: Contact management with email history and follow-up tracking
+✓ Calendar: View gigs and band availability for scheduling
+✓ Account Security: Apple Sign In, Google Sign In, secure password authentication
+
+---
+
+ACCOUNT FLOWS INCLUDED IN DEMO
+-------------------------------
+✓ Account Login Flow - Sign in with demo credentials
+✓ Band Management - Browse, view, and edit band details
+✓ Lineup Creation - Build gigs, select bands, view analytics
+✓ Contact Management - View booking info and communication records
+✓ Scheduling - Calendar integration for gig dates
+
+[Note: Account deletion flow can be demonstrated but demo account should not be deleted during review]
+
+---
+
+EXTERNAL SERVICES USED
+----------------------
+AUTHENTICATION:
+- Apple Sign In (native iOS)
+- Google Sign In (third-party)
+- Custom backend authentication
+
+BACKEND & STORAGE:
+- PostgreSQL database (data persistence)
+- Custom REST API backend
+- SQLite (local device storage)
+- Expo Secure Store (encrypted credential storage)
+
+MEDIA & DEVICE FEATURES:
+- Photo Library (upload band photos/artwork)
+- Camera (capture band/event photos)
+- Microphone (record rehearsal audio notes)
+
+FRAMEWORKS & LIBRARIES:
+- React Native (Expo) - mobile development framework
+- Expo Router - navigation
+- Date/Time Picker - scheduling
+- Audio Module - audio recording
+
+---
+
+REGIONAL INFORMATION
+--------------------
+PRIMARY REGION: Perth, Western Australia
+
+The demo account includes Perth-based bands and venues as examples. The app functions identically worldwide - users can create their own band/venue databases in any region.
+
+FUNCTIONALITY IS CONSISTENT ACROSS ALL REGIONS - no features are region-specific or restricted.
+
+---
+
+PERMISSIONS & JUSTIFICATION
+----------------------------
+iOS PERMISSIONS:
+- Photo Library: Users can upload band photos and artwork to profiles
+- Camera: Users can capture live performance and event photos
+- Microphone: Users can record rehearsal audio for performance notes
+
+---
+
+TESTING RECOMMENDATIONS
+------------------------
+✓ Test on physical iOS device (not just simulator)
+✓ Test on both iPhone and iPad (universal app supports both)
+✓ Latest iOS version recommended
+✓ All features should respond without crashes
+✓ Photo uploads should work smoothly
+✓ Demo login should work immediately
+
+---
+
+NO SPECIAL REQUIREMENTS
+-----------------------
+✗ No subscriptions or paywalls
+✗ No in-app purchases
+✗ No special provisioning profiles needed
+✗ All features accessible in demo account
+
+---
+
+CONTENT & COMPLIANCE NOTES
+--------------------------
+DATA HANDLING:
+- User data encrypted in transit (HTTPS)
+- Passwords hashed and salted in backend
+- Photos stored securely on server
+- Local device data encrypted via Expo Secure Store
+
+INDUSTRY: Music/Entertainment Business Management
+DATA TYPE: Private business productivity (contact and communication records)
+MODERATION: N/A - no public content or community features
+
+---
+
+SUPPORT INFORMATION
+-------------------
+If you have questions during testing, contact:
+Email: [support contact]
+Developer: Ellis
+Bundle ID: au.supportscout.app
+Version: 1.0.5
+
+---
+
+Please attach the submitted build to your physical device and test the demo account with the credentials provided. Full documentation is available in the companion APP_REVIEW_SUBMISSION.md file.
