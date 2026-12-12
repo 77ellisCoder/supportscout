@@ -6,16 +6,18 @@ set -euo pipefail
 # SupportScout Build
 #
 # Performs pre-build validation before starting an EAS build.
-# Usage: ./build.sh <android|ios> [profile]
+# Usage: ./build.sh <android|ios> [profile] [--auto-submit]
 # The profile defaults to preview.
 # Examples:
 #   ./build.sh android
 #   ./build.sh ios preview
 #   ./build.sh android production
+#   ./build.sh ios production --auto-submit
 # ------------------------------------------------------------
 
 PLATFORM="${1:-}"
 PROFILE="${2:-preview}"
+AUTO_SUBMIT="${3:-}"
 
 # ------------------------------------------------------------
 # Helpers
@@ -55,6 +57,16 @@ case "$PLATFORM" in
         exit 2
         ;;
 esac
+
+if [[ $# -gt 3 || ( -n "$AUTO_SUBMIT" && "$AUTO_SUBMIT" != "--auto-submit" ) ]]; then
+    echo "Usage: $0 <android|ios> [profile] [--auto-submit]" >&2
+    exit 2
+fi
+
+if [[ -n "$AUTO_SUBMIT" && ( "$PLATFORM" != "ios" || "$PROFILE" != "production" ) ]]; then
+    echo "Automatic submission requires the iOS production profile." >&2
+    exit 2
+fi
 
 echo
 echo "========================================"
@@ -237,9 +249,12 @@ echo
 echo "Starting EAS $PLATFORM_LABEL build..."
 echo
 
-eas build \
-    --platform "$PLATFORM" \
-    --profile "$PROFILE"
+BUILD_ARGS=(--platform "$PLATFORM" --profile "$PROFILE")
+if [[ -n "$AUTO_SUBMIT" ]]; then
+    BUILD_ARGS+=(--auto-submit)
+fi
+
+eas build "${BUILD_ARGS[@]}"
 
 echo
 echo "========================================"

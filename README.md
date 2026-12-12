@@ -203,6 +203,15 @@ Web
 npm run web
 ```
 
+### TestFlight
+
+Run `./scripts/submit-testflight.sh` to build the iOS production profile and
+automatically submit the completed build to TestFlight. The existing release
+checks in `build.sh` require a clean `main` branch matching `origin/main`, a
+`v<package version>` tag on the current commit, and passing validation checks.
+Apple must process the build before it appears in TestFlight; this does not
+submit the app for App Store review.
+
 ---
 
 # Database
